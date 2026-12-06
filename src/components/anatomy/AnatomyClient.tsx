@@ -5,7 +5,7 @@ import Link from "next/link";
 import Lenis from "lenis";
 import { DustParticleCanvas } from "@/components/anatomy/DustParticleCanvas";
 import { FittingModal } from "@/components/anatomy/FittingModal";
-import { AnatomyWebGLEngine } from "@/components/anatomy/AnatomyWebGLEngine";
+import { ScrollyCanvasEngine } from "@/components/anatomy/ScrollyCanvasEngine";
 import type { AnatomyManifestDTO, ScrollyChapterDTO } from "@/lib/types/commerce";
 
 interface AnatomyClientProps {
@@ -97,8 +97,13 @@ export function AnatomyClient({ manifest }: AnatomyClientProps) {
       {/* 900vh Scroll Runway */}
       <div ref={runwayRef} className="relative h-[900vh] w-full">
         <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#03060C]">
-          {/* Layer 1: Unified Continuous 3D WebGL Suit Anatomy Engine */}
-          <AnatomyWebGLEngine progressRef={progressRef} />
+          {/* Layer 1: Pre-Decoded Veo MP4 -> WebP Sequence Canvas */}
+          <ScrollyCanvasEngine
+            totalFrames={manifest.totalFrames}
+            framePattern={manifest.framePattern}
+            strideBootstrap={manifest.strideBootstrap}
+            progressRef={progressRef}
+          />
 
           {/* Subtle Atmospheric Gradient Vignette */}
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_38%,rgba(3,6,12,0.72)_100%)]" />

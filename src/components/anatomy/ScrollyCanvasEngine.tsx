@@ -9,9 +9,16 @@ interface ScrollyCanvasEngineProps {
   progressRef: React.MutableRefObject<number>;
 }
 
-function formatFrameUrl(pattern: string, oneBasedIndex: number): string {
+function formatFrameUrl(
+  pattern: string,
+  oneBasedIndex: number,
+  isMobile: boolean
+): string {
   const padded = String(oneBasedIndex).padStart(4, "0");
-  return pattern.replace("{index}", padded);
+  const resolvedPattern = isMobile
+    ? pattern.replace("/desktop/", "/mobile/")
+    : pattern;
+  return resolvedPattern.replace("{index}", padded);
 }
 
 function drawImageCover(
@@ -46,6 +53,8 @@ export function ScrollyCanvasEngine({
   useEffect(() => {
     framesRef.current = new Array(totalFrames).fill(null);
     let cancelled = false;
+    const isMobile =
+      typeof window !== "undefined" && window.innerWidth < 768;
 
     const loadFrame = (zeroIdx: number): Promise<void> => {
       if (zeroIdx < 0 || zeroIdx >= totalFrames || framesRef.current[zeroIdx]) {
@@ -54,26 +63,32 @@ export function ScrollyCanvasEngine({
       return new Promise((resolve) => {
         const img = new Image();
         img.decoding = "async";
-        img.src = formatFrameUrl(framePattern, zeroIdx + 1);
+        img.src = formatFrameUrl(framePattern, zeroIdx + 1, isMobile);
         img.onload = async () => {
           try {
             if (typeof img.decode === "function") {
               await img.decode();
             }
           } catch {
-            // decode can throw if detached; onload image is still usable
+            // fallback to decoded onload buffer
           }
           if (!cancelled) {
             framesRef.current[zeroIdx] = img;
           }
           resolve();
         };
-        img.onerror = () => resolve();
+        img.onerror = () => {
+          // If mobile tier does not exist yet, gracefully fall back to desktop frame
+          if (isMobile && img.src.includes("/mobile/")) {
+            img.src = formatFrameUrl(framePattern, zeroIdx + 1, false);
+            return;
+          }
+          resolve();
+        };
       });
     };
 
     const runMultiPassLoad = async () => {
-      // Pass 1: Bootstrap stride + hero opening frames for instant interactive paint
       const pass1Indices: number[] = [];
       for (let i = 0; i < Math.min(12, totalFrames); i++) pass1Indices.push(i);
       for (let i = 0; i < totalFrames; i += strideBootstrap) {
@@ -82,7 +97,6 @@ export function ScrollyCanvasEngine({
       await Promise.all(pass1Indices.map(loadFrame));
       if (cancelled) return;
 
-      // Pass 2: Stride = 2
       const pass2: number[] = [];
       for (let i = 0; i < totalFrames; i += 2) {
         if (!framesRef.current[i]) pass2.push(i);
@@ -92,7 +106,6 @@ export function ScrollyCanvasEngine({
         await Promise.all(pass2.slice(i, i + 6).map(loadFrame));
       }
 
-      // Pass 3: Remaining odd frames for lossless 24fps smoothness
       const pass3: number[] = [];
       for (let i = 1; i < totalFrames; i += 2) {
         if (!framesRef.current[i]) pass3.push(i);
@@ -128,14 +141,14 @@ export function ScrollyCanvasEngine({
     let raf = 0;
     const render = () => {
       const target = progressRef.current;
-      smoothedProgressRef.current += (target - smoothedProgressRef.current) * 0.11;
+      smoothedProgressRef.current +=
+        (target - smoothedProgressRef.current) * 0.11;
       const clamped = Math.max(0, Math.min(1, smoothedProgressRef.current));
       const targetIdx = Math.min(
         totalFrames - 1,
         Math.max(0, Math.round(clamped * (totalFrames - 1)))
       );
 
-      // Find exact frame or nearest already-decoded frame during fast scrubbing
       let drawIdx = targetIdx;
       if (!framesRef.current[drawIdx]) {
         for (let offset = 1; offset < totalFrames; offset++) {
@@ -143,7 +156,10 @@ export function ScrollyCanvasEngine({
             drawIdx = targetIdx - offset;
             break;
           }
-          if (targetIdx + offset < totalFrames && framesRef.current[targetIdx + offset]) {
+          if (
+            targetIdx + offset < totalFrames &&
+            framesRef.current[targetIdx + offset]
+          ) {
             drawIdx = targetIdx + offset;
             break;
           }
@@ -172,7 +188,7 @@ export function ScrollyCanvasEngine({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="h-full w-full block bg-[#03060C]"
+      className="block h-full w-full bg-[#03060C]"
     />
   );
 }

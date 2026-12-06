@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import {
   ALL_PRODUCTS,
   ANATOMY_MANIFEST,
@@ -42,6 +44,17 @@ export function queryAllProducts(): ProductDTO[] {
 }
 
 export function queryAnatomyManifest(): AnatomyManifestDTO {
+  try {
+    const metaPath = path.join(process.cwd(), "public", "frames", "meta.json");
+    if (fs.existsSync(metaPath)) {
+      const meta = JSON.parse(fs.readFileSync(metaPath, "utf-8"));
+      if (typeof meta?.totalFrames === "number" && meta.totalFrames > 0) {
+        return { ...ANATOMY_MANIFEST, totalFrames: meta.totalFrames };
+      }
+    }
+  } catch {
+    // fallback to static manifest totalFrames on edge/serverless
+  }
   return ANATOMY_MANIFEST;
 }
 
