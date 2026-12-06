@@ -94,8 +94,8 @@ export function AnatomyClient({ manifest }: AnatomyClientProps) {
         </Link>
       </div>
 
-      {/* 900vh Scroll Runway */}
-      <div ref={runwayRef} className="relative h-[900vh] w-full">
+      {/* 1200vh Scroll Runway for ultra-smooth 24fps Veo frame scrubbing */}
+      <div ref={runwayRef} className="relative h-[1200vh] w-full">
         <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#03060C]">
           {/* Layer 1: Pre-Decoded Veo MP4 -> WebP Sequence Canvas */}
           <ScrollyCanvasEngine

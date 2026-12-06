@@ -290,7 +290,7 @@ export const ANATOMY_CHAPTERS: ScrollyChapterDTO[] = [
     specValue: null,
     align: "center",
     progressStart: 0.0,
-    progressEnd: 0.09,
+    progressEnd: 0.07,
   },
   {
     id: "octaboot-ch-1",
@@ -301,8 +301,8 @@ export const ANATOMY_CHAPTERS: ScrollyChapterDTO[] = [
     specLabel: "CLOTH",
     specValue: "EGYPTIAN TWO-PLY POPLIN, 120S",
     align: "left",
-    progressStart: 0.11,
-    progressEnd: 0.21,
+    progressStart: 0.085,
+    progressEnd: 0.2,
   },
   {
     id: "octaboot-ch-2",
@@ -314,7 +314,7 @@ export const ANATOMY_CHAPTERS: ScrollyChapterDTO[] = [
     specLabel: "SILK",
     specValue: "MULBERRY, WOVEN IN COMO",
     align: "right",
-    progressStart: 0.23,
+    progressStart: 0.225,
     progressEnd: 0.34,
   },
   {
@@ -326,8 +326,8 @@ export const ANATOMY_CHAPTERS: ScrollyChapterDTO[] = [
     specLabel: "CONSTRUCTION",
     specValue: "HAND-PADDED FULL CANVAS",
     align: "left",
-    progressStart: 0.36,
-    progressEnd: 0.47,
+    progressStart: 0.365,
+    progressEnd: 0.48,
   },
   {
     id: "octaboot-ch-4",
@@ -338,8 +338,8 @@ export const ANATOMY_CHAPTERS: ScrollyChapterDTO[] = [
     specLabel: "CLOTH",
     specValue: "SUPER 150'S MERINO, 240G",
     align: "right",
-    progressStart: 0.49,
-    progressEnd: 0.59,
+    progressStart: 0.505,
+    progressEnd: 0.62,
   },
   {
     id: "octaboot-ch-5",
@@ -350,8 +350,8 @@ export const ANATOMY_CHAPTERS: ScrollyChapterDTO[] = [
     specLabel: "FIT",
     specValue: "INDIVIDUALLY MADE TO MEASURE",
     align: "left",
-    progressStart: 0.61,
-    progressEnd: 0.71,
+    progressStart: 0.645,
+    progressEnd: 0.76,
   },
   {
     id: "octaboot-ch-6",
@@ -362,8 +362,8 @@ export const ANATOMY_CHAPTERS: ScrollyChapterDTO[] = [
     specLabel: "PALETTE",
     specValue: "FOUR SIGNATURE TONES",
     align: "right",
-    progressStart: 0.73,
-    progressEnd: 0.82,
+    progressStart: 0.78,
+    progressEnd: 0.88,
   },
   {
     id: "octaboot-ch-7",
@@ -375,8 +375,8 @@ export const ANATOMY_CHAPTERS: ScrollyChapterDTO[] = [
     specLabel: "FINISH",
     specValue: "WORKING SURGEON'S CUFFS",
     align: "left",
-    progressStart: 0.84,
-    progressEnd: 0.93,
+    progressStart: 0.895,
+    progressEnd: 0.955,
   },
   {
     id: "octaboot-ch-8",
@@ -388,14 +388,14 @@ export const ANATOMY_CHAPTERS: ScrollyChapterDTO[] = [
     specLabel: null,
     specValue: null,
     align: "center",
-    progressStart: 0.94,
+    progressStart: 0.96,
     progressEnd: 1.0,
   },
 ];
 
 export const ANATOMY_MANIFEST: AnatomyManifestDTO = {
   experienceSlug: "octaboot-anatomy",
-  totalFrames: 180,
+  totalFrames: 652,
   fps: 24,
   framePattern: "/frames/desktop/frame_{index}.webp",
   strideBootstrap: 8,
